@@ -1,0 +1,1622 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/connections": {
+      "get": {
+        "operationId": "ConnectionsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConnectionDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "connections"
+        ]
+      },
+      "post": {
+        "operationId": "ConnectionsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateConnectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/connections/{id}": {
+      "get": {
+        "operationId": "ConnectionsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "connections"
+        ]
+      },
+      "patch": {
+        "operationId": "ConnectionsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateConnectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "connections"
+        ]
+      },
+      "delete": {
+        "operationId": "ConnectionsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/connections/{id}/test": {
+      "post": {
+        "operationId": "ConnectionsController_test",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectionTestDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Connect and report the server version",
+        "tags": [
+          "connections"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/capabilities": {
+      "get": {
+        "operationId": "InstallerController_capabilities",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilitiesDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "What the database can do: scheduler, S3 export, installed package",
+        "tags": [
+          "archiver"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/install": {
+      "post": {
+        "operationId": "InstallerController_install",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstallResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Install or upgrade the in-database archiver package",
+        "tags": [
+          "archiver"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/tables": {
+      "get": {
+        "operationId": "TablesController_list",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TableInfoDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Tables with sizes, partitions and date columns",
+        "tags": [
+          "tables"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/tables/{table}/age": {
+      "get": {
+        "operationId": "TablesController_age",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "table",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "public.orders",
+              "type": "string"
+            }
+          },
+          {
+            "name": "column",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "created_at",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AgeBucketDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rows per month of a date column",
+        "tags": [
+          "tables"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/policies": {
+      "get": {
+        "operationId": "PoliciesController_list",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PolicyDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "policies"
+        ]
+      },
+      "post": {
+        "operationId": "PoliciesController_create",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePolicyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "policies"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/policies/{policyId}": {
+      "get": {
+        "operationId": "PoliciesController_get",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "policies"
+        ]
+      },
+      "patch": {
+        "operationId": "PoliciesController_update",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePolicyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "policies"
+        ]
+      },
+      "delete": {
+        "operationId": "PoliciesController_remove",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "policies"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/policies/{policyId}/schedule": {
+      "post": {
+        "operationId": "PoliciesController_schedule",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Schedule the policy with the database scheduler (pg_cron / Event Scheduler)",
+        "tags": [
+          "policies"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/policies/{policyId}/unschedule": {
+      "post": {
+        "operationId": "PoliciesController_unschedule",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PolicyDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "policies"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/policies/{policyId}/preview": {
+      "get": {
+        "operationId": "PoliciesController_preview",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Dry-run: what the policy would archive now",
+        "tags": [
+          "policies"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/policies/{policyId}/run": {
+      "post": {
+        "operationId": "PoliciesController_run",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunStartedDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Start a run now; progress appears in the run log",
+        "tags": [
+          "policies"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/runs": {
+      "get": {
+        "operationId": "RunsController_runs",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "policyId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 50,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RunDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Run log written by the database itself",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/runs/{runId}/restore": {
+      "post": {
+        "operationId": "RunsController_restore",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RestoreResultDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the archived rows of one successful run to the source tables",
+        "tags": [
+          "runs"
+        ]
+      }
+    },
+    "/api/connections/{connectionId}/scheduler": {
+      "get": {
+        "operationId": "RunsController_scheduler",
+        "parameters": [
+          {
+            "name": "connectionId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SchedulerStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Jobs registered in pg_cron / the Event Scheduler",
+        "tags": [
+          "runs"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "DB Archive API",
+    "description": "Control panel for autonomous archiving that runs inside the database: pg_cron + PL/pgSQL in PostgreSQL, the Event Scheduler + stored procedures in MySQL.",
+    "version": "0.1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "ConnectionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "postgres",
+              "mysql"
+            ]
+          },
+          "host": {
+            "type": "string"
+          },
+          "port": {
+            "type": "number"
+          },
+          "database": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string"
+          },
+          "ssl": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "engine",
+          "host",
+          "port",
+          "database",
+          "username",
+          "ssl",
+          "createdAt"
+        ]
+      },
+      "CreateConnectionDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Local PostgreSQL"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "postgres",
+              "mysql"
+            ],
+            "example": "postgres"
+          },
+          "host": {
+            "type": "string",
+            "example": "localhost"
+          },
+          "port": {
+            "type": "number",
+            "example": 5432
+          },
+          "database": {
+            "type": "string",
+            "example": "shop"
+          },
+          "username": {
+            "type": "string",
+            "example": "archiver"
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "ssl": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "required": [
+          "name",
+          "engine",
+          "host",
+          "port",
+          "database",
+          "username",
+          "password"
+        ]
+      },
+      "UpdateConnectionDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Local PostgreSQL"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "postgres",
+              "mysql"
+            ],
+            "example": "postgres"
+          },
+          "host": {
+            "type": "string",
+            "example": "localhost"
+          },
+          "port": {
+            "type": "number",
+            "example": 5432
+          },
+          "database": {
+            "type": "string",
+            "example": "shop"
+          },
+          "username": {
+            "type": "string",
+            "example": "archiver"
+          },
+          "password": {
+            "type": "string",
+            "writeOnly": true
+          },
+          "ssl": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "ConnectionTestDto": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string",
+            "example": "17.6"
+          },
+          "latencyMs": {
+            "type": "number",
+            "example": 12
+          }
+        },
+        "required": [
+          "ok",
+          "version",
+          "latencyMs"
+        ]
+      },
+      "SchedulerCapabilityDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "pg_cron",
+              "event_scheduler"
+            ]
+          },
+          "available": {
+            "type": "boolean",
+            "description": "The scheduler can be used on this server"
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "The scheduler is enabled for this database"
+          },
+          "version": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "available",
+          "enabled"
+        ]
+      },
+      "ArchiverStatusDto": {
+        "type": "object",
+        "properties": {
+          "installed": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string",
+            "nullable": true
+          },
+          "bundledVersion": {
+            "type": "string",
+            "description": "Package version bundled with this backend"
+          }
+        },
+        "required": [
+          "installed",
+          "bundledVersion"
+        ]
+      },
+      "CapabilitiesDto": {
+        "type": "object",
+        "properties": {
+          "engine": {
+            "type": "string",
+            "enum": [
+              "postgres",
+              "mysql"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "scheduler": {
+            "$ref": "#/components/schemas/SchedulerCapabilityDto"
+          },
+          "s3Export": {
+            "type": "boolean",
+            "description": "The database can write archives to S3 by itself"
+          },
+          "archiver": {
+            "$ref": "#/components/schemas/ArchiverStatusDto"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "engine",
+          "version",
+          "database",
+          "scheduler",
+          "s3Export",
+          "archiver",
+          "warnings"
+        ]
+      },
+      "InstallResultDto": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "version",
+          "files"
+        ]
+      },
+      "TableInfoDto": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "public.orders"
+          },
+          "rowEstimate": {
+            "type": "number",
+            "description": "Planner estimate"
+          },
+          "totalBytes": {
+            "type": "number"
+          },
+          "partitioned": {
+            "type": "boolean"
+          },
+          "partitions": {
+            "type": "number"
+          },
+          "dateColumns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "isArchive": {
+            "type": "boolean",
+            "description": "Table lives in the archive schema"
+          }
+        },
+        "required": [
+          "schema",
+          "name",
+          "fullName",
+          "rowEstimate",
+          "totalBytes",
+          "partitioned",
+          "partitions",
+          "dateColumns",
+          "isArchive"
+        ]
+      },
+      "AgeBucketDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "example": "2025-01-01"
+          },
+          "rows": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "month",
+          "rows"
+        ]
+      },
+      "ChildTableDto": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "example": "public.order_items"
+          },
+          "columns": {
+            "example": [
+              "order_id",
+              "order_created_at"
+            ],
+            "description": "FK columns in the child",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "refColumns": {
+            "example": [
+              "id",
+              "created_at"
+            ],
+            "description": "Referenced key in the parent",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keyColumns": {
+            "default": [
+              "id"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "table",
+          "columns",
+          "refColumns"
+        ]
+      },
+      "PolicyDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sourceTable": {
+            "type": "string"
+          },
+          "dateColumn": {
+            "type": "string"
+          },
+          "keyColumns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "ttl",
+              "partition",
+              "cold_score"
+            ]
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "batchSize": {
+            "type": "number"
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChildTableDto"
+            }
+          },
+          "target": {
+            "type": "string",
+            "enum": [
+              "table",
+              "s3"
+            ]
+          },
+          "schedule": {
+            "type": "string",
+            "nullable": true,
+            "example": "0 3 * * *",
+            "description": "cron expression (PostgreSQL) or \"every N UNIT\" (MySQL)"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "nextRunAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true,
+            "description": "MySQL only: next run of the in-database ticker"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "sourceTable",
+          "dateColumn",
+          "keyColumns",
+          "method",
+          "params",
+          "batchSize",
+          "children",
+          "target",
+          "enabled",
+          "createdAt"
+        ]
+      },
+      "CreatePolicyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "orders-ttl-365"
+          },
+          "sourceTable": {
+            "type": "string",
+            "example": "public.orders"
+          },
+          "dateColumn": {
+            "type": "string",
+            "example": "created_at"
+          },
+          "keyColumns": {
+            "default": [
+              "id"
+            ],
+            "example": [
+              "id",
+              "created_at"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "ttl",
+              "partition",
+              "cold_score"
+            ],
+            "example": "ttl"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "example": {
+              "days": 365
+            }
+          },
+          "batchSize": {
+            "type": "number",
+            "default": 10000
+          },
+          "children": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChildTableDto"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "sourceTable",
+          "dateColumn",
+          "method",
+          "params"
+        ]
+      },
+      "UpdatePolicyDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "orders-ttl-365"
+          },
+          "sourceTable": {
+            "type": "string",
+            "example": "public.orders"
+          },
+          "dateColumn": {
+            "type": "string",
+            "example": "created_at"
+          },
+          "keyColumns": {
+            "default": [
+              "id"
+            ],
+            "example": [
+              "id",
+              "created_at"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "ttl",
+              "partition",
+              "cold_score"
+            ],
+            "example": "ttl"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true,
+            "example": {
+              "days": 365
+            }
+          },
+          "batchSize": {
+            "type": "number",
+            "default": 10000
+          },
+          "children": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChildTableDto"
+            }
+          }
+        }
+      },
+      "ScheduleDto": {
+        "type": "object",
+        "properties": {
+          "cron": {
+            "type": "string",
+            "example": "0 3 * * *",
+            "description": "PostgreSQL (pg_cron): cron expression or \"N seconds\""
+          },
+          "every": {
+            "type": "number",
+            "example": 1,
+            "description": "MySQL (Event Scheduler): interval length"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "SECOND",
+              "MINUTE",
+              "HOUR",
+              "DAY",
+              "WEEK",
+              "MONTH"
+            ],
+            "description": "MySQL (Event Scheduler): interval unit"
+          }
+        }
+      },
+      "PreviewDto": {
+        "type": "object",
+        "properties": {
+          "rowsToArchive": {
+            "type": "number"
+          },
+          "childRowsToArchive": {
+            "type": "number"
+          },
+          "approxBytes": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "rowsToArchive",
+          "childRowsToArchive",
+          "approxBytes"
+        ]
+      },
+      "RunRequestDto": {
+        "type": "object",
+        "properties": {
+          "maxBatches": {
+            "type": "number",
+            "description": "Stop after this many batches"
+          }
+        }
+      },
+      "RunStartedDto": {
+        "type": "object",
+        "properties": {
+          "started": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "started"
+        ]
+      },
+      "RunDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "policyId": {
+            "type": "number",
+            "nullable": true
+          },
+          "policyName": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "finishedAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "success",
+              "failed",
+              "checksum_mismatch",
+              "skipped"
+            ]
+          },
+          "batches": {
+            "type": "number"
+          },
+          "rowsArchived": {
+            "type": "number"
+          },
+          "childRowsArchived": {
+            "type": "number"
+          },
+          "rowsDeleted": {
+            "type": "number"
+          },
+          "error": {
+            "type": "string",
+            "nullable": true
+          },
+          "durationMs": {
+            "type": "number",
+            "nullable": true
+          },
+          "restoredByRunId": {
+            "type": "number",
+            "nullable": true,
+            "description": "Id of the restore run that returned this run's rows, if any"
+          }
+        },
+        "required": [
+          "id",
+          "policyName",
+          "method",
+          "startedAt",
+          "status",
+          "batches",
+          "rowsArchived",
+          "childRowsArchived",
+          "rowsDeleted"
+        ]
+      },
+      "RestoreResultDto": {
+        "type": "object",
+        "properties": {
+          "restored": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "restored"
+        ]
+      },
+      "SchedulerJobDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "schedule": {
+            "type": "string",
+            "example": "0 3 * * *"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "lastRunAt": {
+            "format": "date-time",
+            "type": "string",
+            "nullable": true
+          },
+          "lastStatus": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "name",
+          "schedule",
+          "active"
+        ]
+      },
+      "SchedulerStatusDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "pg_cron",
+              "event_scheduler"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "jobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchedulerJobDto"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "enabled",
+          "jobs"
+        ]
+      }
+    }
+  }
+}

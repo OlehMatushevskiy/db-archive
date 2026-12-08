@@ -1,0 +1,17 @@
+﻿# Secrets: never commit real values. Use .env.example as the template.
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+.turbo/
+coverage/
+
+# OS and archive junk
+.DS_Store
+Thumbs.db
+__MACOSX/
+._*
